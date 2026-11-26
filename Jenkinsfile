@@ -2,16 +2,17 @@ pipeline {
     agent any
 
     stages {
-        stage('Prepare') {
+        stage('Installing Dependencies') {
             steps {
+                sh 'python3 -m venv --clear .venv'
+                sh '.venv/bin/python -m pip install pytest'
                 echo "Hello Jenkins! I'm ready for you!"
-                sh 'echo ready > status.txt'
             }
         }
 
         stage('Test') {
             steps {
-                sh 'grep -x ready status.txt'
+                sh '.venv/bin/python -m pytest -q'
             }
         }
     }
