@@ -1,4 +1,4 @@
-from calculadora import suma, restar, multiplicar, dividir
+from calculadora import sumar, restar, multiplicar, dividir
 
 
 def test_sumar_positivos():
